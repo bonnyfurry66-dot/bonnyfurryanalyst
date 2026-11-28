@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07120f" />
+  <title>BONNY ANALYST | Institutional Market Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root{--bg:#07120f;--panel:#0d1c18;--panel2:#10231d;--line:#1c3930;--text:#e8f4ee;--muted:#8ba99a;--green:#31d28b;--blue:#4b9cff;--purple:#a78bfa;--red:#ff6878;--amber:#f5c66a}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#142e3c 0%,transparent 60%),radial-gradient(700px 450px at -10% 20%,#123226 0%,transparent 55%),var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif}
+    button,input,select{font:inherit}button{cursor:pointer}.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.sidebar{border-right:1px solid var(--line);padding:24px 16px;background:#081510dd;position:sticky;top:0;height:100vh}.brand{display:flex;gap:11px;align-items:center;padding:4px 8px 28px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--green),var(--blue),var(--purple));display:grid;place-items:center;color:#06110d;font-weight:900}.brand b{letter-spacing:1.2px;font-size:14px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.5px;margin-top:3px}.navlabel{font-size:9px;color:#668477;letter-spacing:1.8px;padding:12px 10px 8px}.nav{display:flex;flex-direction:column;gap:5px}.nav button{background:transparent;border:1px solid transparent;color:#9bb5a8;text-align:left;padding:11px 12px;border-radius:10px;font-size:12px}.nav button.active,.nav button:hover{background:#132b22;border-color:#214b3a;color:#eafff3}.nav button span{display:inline-block;width:23px;color:var(--green)}.sidebar-foot{position:absolute;bottom:20px;left:16px;right:16px;padding:13px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:10px;line-height:1.6}.main{min-width:0;padding:26px clamp(16px,3vw,38px) 50px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:26px}.eyebrow{color:var(--green);font-size:10px;letter-spacing:2px;font-weight:800}.topbar h1{font-size:clamp(22px,3vw,30px);margin:5px 0 0;letter-spacing:-1px}.top-actions{display:flex;gap:9px;align-items:center}.pill{border:1px solid var(--line);border-radius:30px;padding:8px 12px;color:var(--muted);font-size:10px;background:#0d1c18}.btn{border:0;border-radius:9px;padding:11px 15px;font-weight:800;font-size:11px;background:linear-gradient(100deg,var(--green),#74e4ba);color:#062015}.btn.secondary{background:#142a22;border:1px solid #28503e;color:#d8f5e5}.btn:disabled{opacity:.5;cursor:not-allowed}.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}.card{background:linear-gradient(145deg,#10221c,#0b1915);border:1px solid var(--line);border-radius:15px;padding:16px;min-width:0;box-shadow:0 10px 30px #00000012}.stat-label{font-size:10px;color:var(--muted)}.stat-value{font-size:22px;font-weight:800;margin:9px 0 4px;letter-spacing:-.7px}.stat-note{font-size:9px;color:#739384}.layout{grid-template-columns:minmax(0,1.4fr) minmax(280px,.8fr);align-items:start}.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.section-title h2{font-size:14px;margin:0}.section-title small{color:var(--muted);font-size:9px}.upload{border:1px dashed #39735a;background:#0b1b15;border-radius:13px;padding:22px;text-align:center;display:block;cursor:pointer;transition:.2s}.upload:hover{border-color:var(--green);background:#10271d}.upload .upicon{font-size:28px;color:var(--green)}.upload strong{display:block;font-size:12px;margin:8px}.upload small{color:var(--muted);font-size:10px}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.field label{display:block;color:var(--muted);font-size:9px;margin-bottom:6px}.field input,.field select,.auth-input{width:100%;background:#07130f;border:1px solid #234536;border-radius:8px;padding:11px;color:var(--text);outline:none;font-size:11px}.field input:focus,.field select:focus{border-color:var(--green)}.preview{display:none;width:100%;max-height:300px;object-fit:contain;border-radius:10px;margin-top:12px;background:#030806}.hint{color:var(--muted);font-size:9px;line-height:1.6;margin-top:10px}.result{margin-top:15px;display:none}.signal{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px;border-radius:11px;background:#0b2018;border:1px solid #24513c}.signal strong{font-size:18px}.signal.buy{border-color:#23875a}.signal.sell{border-color:#873b4b;background:#241318}.signal.no{border-color:#66542b;background:#211c10}.tag{font-size:9px;border-radius:20px;padding:5px 8px;background:#19382a;color:var(--green)}.tag.red{background:#3a1b25;color:#ff9aa5}.tag.gold{background:#392e16;color:var(--amber)}.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.metric{padding:10px;background:#0a1712;border:1px solid var(--line);border-radius:9px}.metric small{display:block;color:var(--muted);font-size:8px}.metric b{display:block;font-family:'DM Mono',monospace;font-size:12px;margin-top:5px;overflow-wrap:anywhere}.checks{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}.check{font-size:9px;color:var(--muted);padding:8px;background:#0a1712;border-radius:7px}.check.yes{color:#8be9b7}.check.no{color:#f4a2a9}.chartbox{height:410px;overflow:hidden;border-radius:11px;background:#080f0c}.chartbox iframe{width:100%;height:100%;border:0}.marketlist{display:grid;gap:8px}.marketrow{display:flex;justify-content:space-between;align-items:center;padding:10px;border:1px solid var(--line);border-radius:9px}.marketrow b{font-size:11px}.marketrow small{display:block;color:var(--muted);font-size:8px;margin-top:3px}.price{font-family:'DM Mono',monospace;font-size:11px;text-align:right}.muted{color:var(--muted)}.status{font-size:9px;color:var(--muted);margin-top:9px;line-height:1.5}.full{grid-column:1/-1}.newsitem{padding:10px 0;border-bottom:1px solid var(--line)}.newsitem:last-child{border:0}.newsitem a{color:#d9f1e5;text-decoration:none;font-size:10px;font-weight:700}.newsitem small{display:block;color:var(--muted);font-size:8px;margin-top:5px}.hidden{display:none!important}.mobilebar{display:none}.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:18px;z-index:5}.modal.open{display:grid}.modalbox{max-width:390px;width:100%;background:#0d1c18;border:1px solid var(--line);border-radius:15px;padding:20px}.modalbox h3{margin:0 0 12px}.modalbox input{margin:6px 0}.toast{position:fixed;bottom:20px;right:20px;background:#17382a;border:1px solid #367b58;padding:12px 16px;border-radius:10px;font-size:11px;display:none;z-index:8;max-width:90vw}
+    .mapviz{display:grid;gap:9px}.maplevel{display:grid;grid-template-columns:110px 1fr 80px;gap:8px;align-items:center;padding:9px;border:1px solid var(--line);border-radius:8px;font-size:9px}.maplevel b{color:#d9f4e5}.mapbar{height:9px;background:#183529;border-radius:10px;overflow:hidden}.mapbar i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,var(--green),var(--blue))}.mapbar.sell i{background:linear-gradient(90deg,var(--red),var(--purple))}.trendmatrix{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.trendcell{background:#091711;border:1px solid var(--line);border-radius:9px;padding:12px}.trendcell small{display:block;color:var(--muted);font-size:8px}.trendcell b{display:block;margin-top:6px;font-size:12px}.calendarlist{margin-top:15px;display:grid;gap:8px}.eventrow{display:grid;grid-template-columns:85px 1fr 80px;gap:10px;padding:11px;border:1px solid var(--line);border-radius:9px;font-size:9px;align-items:center}.eventrow time{color:var(--green);font-family:"DM Mono",monospace}.eventrow small{display:block;color:var(--muted);margin-top:4px}.impact{padding:4px 7px;border-radius:20px;text-align:center;background:#26301b;color:var(--amber)}.impact.high{background:#3b1820;color:#ff9aa5}@media(max-width:900px){.shell{grid-template-columns:1fr}.sidebar{display:none}.mobilebar{display:flex;position:sticky;bottom:0;z-index:4;background:#081510f5;border-top:1px solid var(--line);justify-content:space-around;padding:8px 3px;overflow-x:auto}.mobilebar button{background:none;border:0;color:var(--muted);font-size:9px;padding:5px}.mobilebar span{display:block;font-size:17px;margin-bottom:3px}.main{padding:18px 14px 22px}.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.topbar{align-items:flex-start}.top-actions .pill{display:none}.chartbox{height:340px}.sidebar-foot{display:none}}
+    @media(max-width:430px){.result-grid{grid-template-columns:repeat(2,1fr)}.formrow{grid-template-columns:1fr}.top-actions .btn{padding:9px 10px}.checks{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">BA</div><div><b>BONNY ANALYST</b><small>INSTITUTIONAL INTELLIGENCE</small></div></div>
+    <div class="navlabel">WORKSPACE</div>
+    <nav class="nav">
+      <button class="active" data-section="overview"><span>◈</span>Dashboard</button>
+      <button data-section="analyzer"><span>▧</span>Screenshot Analyzer</button>
+      <button data-section="charts"><span>⌁</span>Live Charts</button>
+      <button data-section="markets"><span>◉</span>Multi-Asset Scanner</button>
+      <button data-section="maps"><span>⌖</span>Institutional Maps</button>
+      <button data-section="calendar"><span>▦</span>Economic Calendar</button>
+      <button data-section="intelligence"><span>✦</span>AI Intelligence</button>
+      <button data-section="journal"><span>▤</span>Trade Journal</button>
+    </nav>
+    <div class="navlabel">SYSTEM</div>
+    <nav class="nav">
+      <button id="loginNav"><span>♙</span>Account / Sign in</button>
+    </nav>
+    <div class="sidebar-foot">SIGNAL STANDARD<br><b style="color:var(--green)">8 OF 10 VERIFIED CONDITIONS</b><br>Anything below the threshold is NO TRADE. This platform provides analysis, not guaranteed outcomes.</div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">MARKET INTELLIGENCE / LIVE WORKSPACE</div><h1 id="pageTitle">Institutional Dashboard</h1></div>
+      <div class="top-actions"><span class="pill" id="connection">● Checking services</span><button class="btn secondary" id="accountBtn">Sign in</button></div>
+    </header>
+
+    <section id="overview">
+      <div class="grid stats">
+        <div class="card"><div class="stat-label">SIGNAL POLICY</div><div class="stat-value">8 / 10</div><div class="stat-note">Verified confluence required</div></div>
+        <div class="card"><div class="stat-label">SUPPORTED ASSET CLASSES</div><div class="stat-value">7</div><div class="stat-note">FX · Indices · Crypto · Metals · Stocks · Futures · Memes</div></div>
+        <div class="card"><div class="stat-label">ANALYSIS MODES</div><div class="stat-value">02</div><div class="stat-note">Screenshot + live intelligence</div></div>
+        <div class="card"><div class="stat-label">EXECUTION STATUS</div><div class="stat-value" style="color:var(--amber)">MANUAL</div><div class="stat-note">No automatic order placement</div></div>
+      </div>
+      <div class="grid layout">
+        <div class="card">
+          <div class="section-title"><h2>Market overview</h2><small>Refreshes on demand</small></div>
+          <div class="marketlist" id="marketOverview">
+            <div class="marketrow"><div><b>XAU/USD</b><small>Gold · Metals</small></div><div class="price muted">Connect Twelve Data</div></div>
+            <div class="marketrow"><div><b>EUR/USD</b><small>Forex</small></div><div class="price muted">—</div></div>
+            <div class="marketrow"><div><b>BTC/USD</b><small>Crypto</small></div><div class="price muted">—</div></div>
+            <div class="marketrow"><div><b>SPY</b><small>Equity ETF</small></div><div class="price muted">—</div></div>
+          </div>
+          <div class="status" id="marketStatus">Live quotes appear after API configuration. Provider coverage and plan limits vary by symbol.</div>
+        </div>
+        <div class="card">
+          <div class="section-title"><h2>Institutional rules</h2><small>Hard filter</small></div>
+          <div class="check yes">✓ Macro alignment</div><div class="check yes">✓ Daily / H4 structure</div><div class="check yes">✓ Liquidity sweep</div><div class="check yes">✓ BOS / CHoCH</div><div class="check yes">✓ OB / breaker retracement</div><div class="check yes">✓ Fair Value Gap</div><div class="check yes">✓ Premium / discount</div><div class="check yes">✓ EMA alignment</div><div class="check yes">✓ RSI momentum</div><div class="check yes">✓ Volume profile</div>
+          <p class="hint">These are required checks, not assumed confirmations. The analyzer must mark unavailable evidence as unverified.</p>
+        </div>
+        <div class="card full">
+          <div class="section-title"><h2>Live market chart</h2><small>TradingView widget · choose symbol in chart</small></div>
+          <div class="chartbox"><iframe title="TradingView advanced chart" src="https://www.tradingview.com/widgetembed/?frameElementId=tradingview_bonny&symbol=OANDA%3AXAUUSD&interval=60&hidesidetoolbar=0&symboledit=1&saveimage=1&toolbarbg=0b1712&theme=dark&style=1&timezone=Africa%2FNairobi&withdateranges=1&hideideas=1&studies=RSI%40tv-basicstudies%7CEMA%40tv-basicstudies&locale=en" loading="lazy" allowtransparency="true"></iframe></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="analyzer" class="hidden">
+      <div class="grid layout">
+        <div class="card">
+          <div class="section-title"><h2>Screenshot-to-signal analyzer</h2><span class="tag">VISION AI</span></div>
+          <label class="upload" for="chartFile"><div class="upicon">⇧</div><strong>Upload your trading chart</strong><small>PNG, JPG or WEBP · Max 2.8 MB · TradingView / MT5 screenshots</small></label>
+          <input id="chartFile" type="file" accept="image/png,image/jpeg,image/webp" class="hidden">
+          <img id="preview" class="preview" alt="Chart screenshot preview">
+          <div class="formrow">
+            <div class="field"><label>INSTRUMENT</label><input id="symbol" value="XAUUSD" placeholder="e.g. XAUUSD, BTCUSD, EURUSD"></div>
+            <div class="field"><label>CHART TIMEFRAME</label><select id="timeframe"><option>M15</option><option>H1</option><option>H4</option><option>Daily</option><option>Weekly</option><option>Monthly</option><option>Multiple / unknown</option></select></div>
+          </div>
+          <div class="field"><label>ADDITIONAL CONTEXT (OPTIONAL)</label><input id="context" placeholder="e.g. London session, broker price, planned risk %"></div>
+          <button class="btn" id="analyzeBtn" style="width:100%;margin-top:13px">✦ Analyse chart & validate setup</button>
+          <div class="hint">Upload a legible chart with visible price scale and timeframe where possible. Never upload passwords, account numbers or private financial information.</div>
+          <div id="analysisStatus" class="status"></div>
+        </div>
+        <div class="card">
+          <div class="section-title"><h2>Analysis protocol</h2><small>10-point filter</small></div>
+          <p class="hint">The AI examines the screenshot, then checks any available live quote and news context. It cannot infer unavailable EMA values, RSI, ATR, volume profile or higher-timeframe structure from a cropped chart with certainty.</p>
+          <div class="metric"><small>MINIMUM CONFLUENCE</small><b>8 / 10 verified</b></div>
+          <div class="metric" style="margin-top:8px"><small>RECOMMENDED RATING</small><b>★★★★ or ★★★★★</b></div>
+          <div class="metric" style="margin-top:8px"><small>OUTPUT WHEN FILTER FAILS</small><b style="color:var(--amber)">NO TRADE</b></div>
+          <p class="hint">A screenshot-based analysis is not an execution feed. Confirm prices, spread, contract specifications and position size with your broker before trading.</p>
+        </div>
+        <div class="card full result" id="analysisResult">
+          <div class="section-title"><h2>Institutional analysis report</h2><small id="reportTime"></small></div>
+          <div id="signalBanner" class="signal no"><div><small class="muted">FINAL DECISION</small><br><strong id="decision">NO TRADE</strong></div><span class="tag gold" id="rating">WAIT</span></div>
+          <p id="summary" class="hint"></p>
+          <div class="result-grid" id="tradeMetrics"></div>
+          <div class="section-title" style="margin-top:18px"><h2>10-point confluence audit</h2><small id="confluenceCount">0 / 10</small></div>
+          <div class="checks" id="confluenceList"></div>
+          <div class="section-title" style="margin-top:18px"><h2>Institutional reasoning</h2></div>
+          <div id="reasoning" class="hint"></div>
+          <div class="section-title" style="margin-top:18px"><h2>Risk and invalidation</h2></div>
+          <div id="riskNotes" class="hint"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="charts" class="hidden">
+      <div class="card"><div class="section-title"><h2>TradingView live charts</h2><small>Interactive third-party chart</small></div><div class="chartbox"><iframe title="TradingView chart" src="https://www.tradingview.com/widgetembed/?symbol=OANDA%3AXAUUSD&interval=60&hidesidetoolbar=0&symboledit=1&theme=dark&style=1&timezone=Africa%2FNairobi&withdateranges=1&hideideas=1&locale=en" loading="lazy"></iframe></div><p class="hint">Chart data, symbols and indicators are supplied by TradingView and may differ from your broker's executable prices.</p></div>
+    </section>
+
+    <section id="markets" class="hidden">
+      <div class="card"><div class="section-title"><h2>Multi-asset market scanner</h2><small>FX · Indices · Crypto · Metals · Stocks · Futures · Meme coins</small></div><div class="field"><label>WATCHLIST SYMBOLS (COMMA SEPARATED)</label><input id="scanSymbols" value="EUR/USD,GBP/USD,USD/JPY,XAU/USD,BTC/USD,ETH/USD,AAPL,SPY"></div><button class="btn" id="scanBtn" style="margin-top:10px">Scan watchlist</button><div id="scanResult" class="marketlist" style="margin-top:14px"></div><p class="hint">Coverage depends on data-provider plan and exchange entitlements. Unsupported symbols are shown as unavailable, never simulated.</p></div>
+    </section>
+
+    <section id="maps" class="hidden"><div class="grid layout">
+<div class="card"><div class="section-title"><h2>Institutional structure map</h2><small>Latest analysis</small></div><div id="structureMap" class="mapviz"><p class="hint">Run a screenshot analysis to populate this map.</p></div></div>
+<div class="card"><div class="section-title"><h2>Liquidity & dealing range</h2><small>Evidence-led levels</small></div><div id="liquidityMap" class="mapviz"><p class="hint">BSL, SSL, OB and FVG zones appear only when supported by evidence.</p></div></div>
+<div class="card full"><div class="section-title"><h2>Multi-timeframe trend matrix</h2><small>Monthly → M15</small></div><div id="trendMatrix" class="trendmatrix">Awaiting analysis.</div></div></div></section>
+<section id="calendar" class="hidden"><div class="card"><div class="section-title"><h2>Economic calendar</h2><small>Nairobi local time</small></div>
+<div class="formrow"><div class="field"><label>FROM DATE</label><input id="calendarFrom" type="date"></div><div class="field"><label>TO DATE</label><input id="calendarTo" type="date"></div></div>
+<button class="btn" id="calendarBtn">Load economic events</button><div id="calendarStatus" class="status">Configure FINNHUB_API_KEY or TRADINGECONOMICS_API_KEY. Events are never fabricated.</div><div id="calendarList" class="calendarlist"></div></div></section>
+<section id="intelligence" class="hidden">
+      <div class="grid layout"><div class="card"><div class="section-title"><h2>Macro & news intelligence</h2><small>NewsAPI connection</small></div><button class="btn" id="newsBtn">Load market headlines</button><div id="newsList" style="margin-top:12px" class="hint">Connect NewsAPI to load current headlines.</div></div><div class="card"><div class="section-title"><h2>Research coverage</h2></div><p class="hint">Macro analysis should consider central-bank expectations, yields, inflation, geopolitical risk, risk appetite and scheduled catalysts. The model will distinguish reported facts from its interpretation and will not invent an economic calendar.</p></div></div>
+    </section>
+
+    <section id="journal" class="hidden">
+      <div class="card"><div class="section-title"><h2>Trade journal</h2><small>Stored locally in this browser</small></div><p class="hint">Save an analysis report to your journal after reviewing it. This starter version uses browser storage; account-synced journaling can be added with Supabase database tables and row-level security.</p><button class="btn secondary" id="saveReport" disabled>Save latest report</button><div id="journalList" class="hint" style="margin-top:14px"></div></div>
+    </section>
+  </main>
+</div>
+<nav class="mobilebar"><button data-section="overview"><span>◈</span>Home</button><button data-section="analyzer"><span>▧</span>Analyze</button><button data-section="charts"><span>⌁</span>Charts</button><button data-section="markets"><span>◉</span>Markets</button><button id="mobileLogin"><span>♙</span>Account</button></nav>
+
+<div class="modal" id="authModal"><div class="modalbox"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Account access</h3><button id="closeAuth" class="btn secondary">Close</button></div><p class="hint">Sign in or create an account using your Supabase project. Authentication is unavailable until the public Supabase settings are configured.</p><input class="auth-input" id="authEmail" type="email" placeholder="Email address"><input class="auth-input" id="authPassword" type="password" placeholder="Password (min. 6 characters)"><div class="formrow"><button class="btn" id="signIn">Sign in</button><button class="btn secondary" id="signUp">Create account</button></div><div id="authStatus" class="status"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $ = id => document.getElementById(id);
+let selectedImage = null, latestReport = null, supabaseClient = null, appConfig = {};
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',3500)}
+async function init(){
+  try{const r=await fetch('/api/config');appConfig=await r.json();if(appConfig.supabaseUrl&&appConfig.supabaseAnonKey&&window.supabase){supabaseClient=window.supabase.createClient(appConfig.supabaseUrl,appConfig.supabaseAnonKey);const {data}=await supabaseClient.auth.getSession();if(data.session)$('accountBtn').textContent='Account active';}}
+  catch(e){}
+  $('connection').textContent='● Backend '+(location.hostname==='localhost'?'local':'reachable');
+  loadOverview();
+}
+function showSection(id){
+  ['overview','analyzer','charts','markets','maps','calendar','intelligence','journal'].forEach(s=>$(s).classList.toggle('hidden',s!==id));
+  document.querySelectorAll('[data-section]').forEach(b=>b.classList.toggle('active',b.dataset.section===id));
+  const names={overview:'Institutional Dashboard',analyzer:'Screenshot Analyzer',charts:'Live Market Charts',markets:'Multi-Asset Scanner',maps:'Institutional Graphical Maps',calendar:'Economic Calendar',intelligence:'AI Intelligence',journal:'Trade Journal'};
+  $('pageTitle').textContent=names[id]||'BONNY ANALYST';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('[data-section]').forEach(b=>b.addEventListener('click',()=>showSection(b.dataset.section)));
+function openAuth(){ $('authModal').classList.add('open'); }
+$('loginNav').onclick=openAuth;$('accountBtn').onclick=openAuth;$('mobileLogin').onclick=openAuth;$('closeAuth').onclick=()=>$('authModal').classList.remove('open');
+$('chartFile').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  if(!['image/png','image/jpeg','image/webp'].includes(f.type)){toast('Use PNG, JPG or WEBP.');return}
+  if(f.size>2.8*1024*1024){toast('For reliable Vercel uploads, use an image under 2.8 MB.');return}
+  const reader=new FileReader();reader.onload=()=>{selectedImage=reader.result;$('preview').src=selectedImage;$('preview').style.display='block';};reader.readAsDataURL(f);
+});
+async function loadOverview(){
+  const symbols=[['XAU/USD','XAU/USD','Gold · Metals'],['EUR/USD','EUR/USD','Forex'],['BTC/USD','BTC/USD','Crypto'],['SPY','SPY','Equity ETF']];
+  const target=$('marketOverview');target.innerHTML='';
+  for(const [label,symbol,desc] of symbols){
+    const row=document.createElement('div');row.className='marketrow';row.innerHTML=`<div><b>${label}</b><small>${desc}</small></div><div class="price muted">Loading…</div>`;target.appendChild(row);
+    try{const r=await fetch('/api/market?symbol='+encodeURIComponent(symbol));const d=await r.json();row.querySelector('.price').textContent=d.price!=null?`${d.currency||''} ${d.price}`:(d.error||'Unavailable');}
+    catch(e){row.querySelector('.price').textContent='Unavailable'}
+  }
+}
+function metric(label,value){return `<div class="metric"><small>${label}</small><b>${value??'Not available'}</b></div>`}
+$('analyzeBtn').onclick=async()=>{
+  if(!selectedImage){toast('Upload a chart screenshot first.');return}
+  $('analyzeBtn').disabled=true;$('analysisStatus').textContent='Analysing screenshot and checking available live context…';$('analysisResult').style.display='none';
+  try{
+    const response=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:selectedImage,symbol:$('symbol').value.trim(),timeframe:$('timeframe').value,context:$('context').value})});
+    const data=await response.json();if(!response.ok)throw new Error(data.error||'Analysis failed');
+    latestReport=data.report||data;renderReport(latestReport);
+    $('analysisStatus').textContent='Analysis complete. Review all levels against your broker before execution.';
+    $('analysisResult').style.display='block';$('saveReport').disabled=false;
+  }catch(e){$('analysisStatus').textContent=e.message;toast(e.message)}
+  finally{$('analyzeBtn').disabled=false}
+};
+function renderReport(r){
+  const decision=String(r.decision||'NO TRADE').toUpperCase();
+  const valid=decision==='BUY'||decision==='SELL';
+  $('decision').textContent=valid?decision:'NO TRADE';
+  $('signalBanner').className='signal '+(decision==='BUY'?'buy':decision==='SELL'?'sell':'no');
+  $('rating').textContent=r.rating||'NO TRADE';
+  $('rating').className='tag '+(valid?'':'gold');
+  $('summary').textContent=r.executive_summary||r.summary||'No summary supplied.';
+  const t=r.trade_plan||r.execution_plan||{};
+  $('tradeMetrics').innerHTML=[
+    metric('ENTRY ZONE',t.entry_zone),metric('STOP LOSS',t.stop_loss),metric('TAKE PROFIT 1',t.tp1),
+    metric('TAKE PROFIT 2',t.tp2),metric('TAKE PROFIT 3',t.tp3),metric('RISK / REWARD',t.risk_reward),
+    metric('CONFIDENCE',r.confidence!=null?`${r.confidence}%`:'Not established'),metric('CONFLUENCE',`${r.verified_conditions??0}/10`),metric('BEST SESSION',t.best_session)
+  ].join('');
+  const checks=Array.isArray(r.confluence)?r.confluence:[];
+  $('confluenceCount').textContent=`${r.verified_conditions??checks.filter(x=>x.status==='verified').length} / 10 verified`;
+  $('confluenceList').innerHTML=checks.map(c=>`<div class="check ${c.status==='verified'?'yes':'no'}">${c.status==='verified'?'✓':'○'} ${escapeHtml(c.name||'Condition')}: ${escapeHtml(c.evidence||c.status||'Unverified')}</div>`).join('')||'<div class="check no">No auditable confluence data returned.</div>';
+  const sections=r.analysis||{};
+  $('reasoning').innerHTML=`<b>Macro:</b> ${escapeHtml(sections.macro||'Not available')}<br><br><b>Technical:</b> ${escapeHtml(sections.technical||'Not available')}<br><br><b>ICT / SMC:</b> ${escapeHtml(sections.ict_smc||'Not available')}<br><br><b>Wyckoff:</b> ${escapeHtml(sections.wyckoff||'Not available')}<br><br><b>Multi-timeframe:</b> ${escapeHtml(sections.multi_timeframe||'Not available')}`;
+  $('riskNotes').textContent=[r.risk_notes||'',t.invalidation?`Invalidation: ${t.invalidation}`:'',t.duration?`Duration: ${t.duration}`:'',r.alternative_scenario?`Alternative scenario: ${r.alternative_scenario}`:''].filter(Boolean).join(' · ')||'No trade risk details supplied.';
+  $('reportTime').textContent=new Date().toLocaleString();renderInstitutionalMaps(r);
+}
+function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('scanBtn').onclick=async()=>{
+ const symbols=$('scanSymbols').value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,30);
+ $('scanResult').textContent='Scanning watchlist…';
+ try{const r=await fetch('/api/scan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({symbols})});const d=await r.json();if(!r.ok)throw new Error(d.error||'Scan failed');
+ $('scanResult').innerHTML=(d.results||[]).map(x=>`<div class="marketrow"><div><b>${escapeHtml(x.symbol)}</b><small>${escapeHtml(x.asset_class||'Market')} · ${escapeHtml(x.status||'')}</small></div><div class="price">${x.price!=null?escapeHtml((x.currency||'')+' '+x.price):'<span class="muted">'+escapeHtml(x.error||'Unavailable')+'</span>'}<small>${escapeHtml(x.change_percent??'')} ${x.change_percent!=null?'%':''}</small></div></div>`).join('');
+ }catch(e){$('scanResult').textContent=e.message}
+};
+$('newsBtn').onclick=async()=>{
+  $('newsList').textContent='Loading headlines…';
+  try{const r=await fetch('/api/news');const d=await r.json();$('newsList').innerHTML=(d.articles||[]).map(a=>`<div class="newsitem"><a href="${escapeHtml(a.url)}" target="_blank" rel="noopener">${escapeHtml(a.title)}</a><small>${escapeHtml(a.source||'News')} · ${escapeHtml(a.publishedAt||'')}</small></div>`).join('')||escapeHtml(d.error||'No headlines returned.');}
+  catch(e){$('newsList').textContent=e.message}
+};
+$('signIn').onclick=()=>authAction('signin');$('signUp').onclick=()=>authAction('signup');
+async function authAction(mode){
+  if(!supabaseClient){$('authStatus').textContent='Configure SUPABASE_URL and SUPABASE_ANON_KEY in Vercel to enable accounts.';return}
+  const email=$('authEmail').value.trim(),password=$('authPassword').value;if(!email||password.length<6){$('authStatus').textContent='Enter a valid email and password of at least 6 characters.';return}
+  const result=mode==='signin'?await supabaseClient.auth.signInWithPassword({email,password}):await supabaseClient.auth.signUp({email,password});
+  $('authStatus').textContent=result.error?result.error.message:(mode==='signup'?'Account created. Check email if confirmation is enabled.':'Signed in successfully.');
+  if(!result.error&&mode==='signin'){$('accountBtn').textContent='Account active';}
+}
+
+function renderInstitutionalMaps(r){
+ const t=r.trade_plan||{},a=r.analysis||{},c=r.confluence||[],v=c.filter(x=>x.status==='verified');
+ const levels=[['BSL','Buy-side liquidity',t.tp3||'Not identified',v.some(x=>(x.name||'').toLowerCase().includes('liquidity'))],['TARGET','Target / resistance',t.tp1||'Not issued',!!t.tp1&&t.tp1!=='Not issued — filter not met'],['OB','Order block',v.find(x=>(x.evidence||'').toLowerCase().includes('order block'))?.evidence||'Not verified',v.some(x=>(x.evidence||'').toLowerCase().includes('order block'))],['FVG','Fair Value Gap',v.find(x=>(x.name||'').includes('Fair Value'))?.evidence||'Not verified',v.some(x=>(x.name||'').includes('Fair Value'))],['PRICE','Entry area',t.entry_zone||'Not issued',!!t.entry_zone&&t.entry_zone!=='Not issued — filter not met'],['SSL','Sell-side liquidity',t.invalidation||'Not identified',false]];
+ $('liquidityMap').innerHTML=levels.map((x,i)=>`<div class="maplevel"><b>${x[0]} · ${x[1]}</b><div class="mapbar ${i>2?'sell':''}"><i style="width:${x[3]?85:18}%"></i></div><span>${escapeHtml(x[2]).slice(0,48)}</span></div>`).join('');
+ const frames=['Monthly','Weekly','Daily','H4','H1','M15'],mt=a.multi_timeframe||'';
+ $('trendMatrix').innerHTML=frames.map(f=>{const line=mt.split(/\\n|;/).find(x=>x.toLowerCase().includes(f.toLowerCase()));return `<div class="trendcell"><small>${f}</small><b>${escapeHtml(line||'Not established').slice(0,70)}</b></div>`}).join('');
+ $('structureMap').innerHTML=`<div class="signal ${r.decision==='BUY'?'buy':r.decision==='SELL'?'sell':'no'}"><div><small class="muted">${escapeHtml(r.symbol||'INSTRUMENT')}</small><br><strong>${escapeHtml(r.decision||'NO TRADE')}</strong></div><span class="tag">${Number(r.verified_conditions||0)}/10 verified</span></div><div class="maplevel"><b>STRUCTURE SCORE</b><div class="mapbar"><i style="width:${Math.min(100,Number(r.confidence)||0)}%"></i></div><span>${escapeHtml(r.confidence??'—')}%</span></div><p class="hint">${escapeHtml(a.technical||'Technical evidence unavailable')}</p>`;
+}
+$('calendarBtn').onclick=async()=>{
+ $('calendarStatus').textContent='Loading provider events…';$('calendarList').innerHTML='';
+ try{const q=new URLSearchParams({from:$('calendarFrom').value,to:$('calendarTo').value});const r=await fetch('/api/calendar?'+q);const d=await r.json();if(!r.ok)throw new Error(d.error||'Calendar unavailable');
+ $('calendarStatus').textContent=`${(d.events||[]).length} events from ${d.provider||'calendar provider'}. Times are displayed in Nairobi time.`;
+ $('calendarList').innerHTML=(d.events||[]).map(e=>`<div class="eventrow"><time>${escapeHtml(e.local_time||e.time||'Time n/a')}</time><div><b>${escapeHtml(e.title||e.event||'Economic event')}</b><small>${escapeHtml(e.country||e.currency||'')} · Actual ${escapeHtml(e.actual||'n/a')} / Forecast ${escapeHtml(e.forecast||'n/a')} / Previous ${escapeHtml(e.previous||'n/a')}</small></div><span class="impact ${String(e.impact||'').toLowerCase().includes('high')?'high':''}">${escapeHtml(e.impact||'Impact n/a')}</span></div>`).join('')||'No events in this range.';
+ }catch(e){$('calendarStatus').textContent=e.message}
+};
+async function renderJournal(){
+ const local=JSON.parse(localStorage.getItem('bonnyJournal')||'[]');
+ if(!supabaseClient){$('journalList').innerHTML='<p class="hint">Configure Supabase and sign in to sync across devices. Local reports remain on this browser.</p>'+local.map(journalCard).join('');return}
+ const {data:{session}}=await supabaseClient.auth.getSession();
+ if(!session){$('journalList').innerHTML='<p class="hint">Sign in to load your cloud journal.</p>'+local.map(journalCard).join('');return}
+ const {data,error}=await supabaseClient.from('trade_journal').select('*').order('created_at',{ascending:false}).limit(100);
+ if(error){$('journalList').textContent='Cloud journal setup required: '+error.message;return}
+ $('journalList').innerHTML=(data||[]).map(x=>`<div class="newsitem"><b>${escapeHtml(x.symbol)} · ${escapeHtml(x.decision)}</b><small>${new Date(x.created_at).toLocaleString()} · ${escapeHtml(x.confidence??'—')}% confidence</small></div>`).join('')||'No cloud entries yet.';
+}
+function journalCard(x){return `<div class="newsitem"><b>${escapeHtml(x.report.symbol||'Analysis')} · ${escapeHtml(x.report.decision||'NO TRADE')}</b><small>${new Date(x.savedAt).toLocaleString()} · Local only</small></div>`}
+async function saveCloudReport(r){
+ if(!supabaseClient)return false;const {data:{session}}=await supabaseClient.auth.getSession();if(!session)return false;
+ const {error}=await supabaseClient.from('trade_journal').insert({symbol:r.symbol||'Unknown',decision:r.decision||'NO TRADE',confidence:r.confidence??null,report:r});
+ if(error)throw error;return true;
+}
+$('saveReport').onclick=async()=>{
+ if(!latestReport)return;
+ try{const cloud=await saveCloudReport(latestReport);if(!cloud){const arr=JSON.parse(localStorage.getItem('bonnyJournal')||'[]');arr.unshift({savedAt:new Date().toISOString(),report:latestReport});localStorage.setItem('bonnyJournal',JSON.stringify(arr.slice(0,50)));toast('Saved locally. Sign in to sync across devices.')}else toast('Saved to cloud journal.');renderJournal();}
+ catch(e){toast('Cloud save failed: '+e.message)}
+};
+const now=new Date(),week=new Date(Date.now()+7*86400000);
+$('calendarFrom').value=now.toISOString().slice(0,10);$('calendarTo').value=week.toISOString().slice(0,10);
+renderJournal();init().then(()=>{renderJournal();if(supabaseClient)supabaseClient.auth.onAuthStateChange(()=>renderJournal())});
+</script>
+</body>
+</html>
